@@ -4,8 +4,7 @@ cask "qnotch" do
   version "0.8.0"
   sha256 "d7a0cd1c9be641ca14121e8ead5053ce7de941556df3b082c8dbfc8dfad12c16"
 
-  url "https://github.com/Somafet/qnotch/releases/download/macos-v#{version}/QNotch-macos-arm64.dmg",
-      verified: "github.com/Somafet/qnotch/"
+  url "https://github.com/Somafet/qnotch/releases/download/macos-v#{version}/QNotch-macos-arm64.dmg"
   name "QNotch"
   desc "Notch for music, system stats, files, clipboard history and coding agents"
   homepage "https://qnot.ch/"

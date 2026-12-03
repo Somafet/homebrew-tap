@@ -30,8 +30,12 @@ jobs:
         run: brew tap somafet/tap "$GITHUB_WORKSPACE"
 
       # Installing by the fully qualified name trusts that cask (Homebrew 6 tap trust), as it does for users.
+      # Fails on a deprecation warning too: users would see it on every install.
       - name: Install
-        run: brew install --cask somafet/tap/qnotch
+        run: |
+          set -o pipefail
+          brew install --cask somafet/tap/qnotch 2>&1 | tee "$RUNNER_TEMP/install.log"
+          if grep -qi 'deprecated' "$RUNNER_TEMP/install.log"; then echo '::error::Homebrew warned about a deprecation.'; exit 1; fi
 
       - name: Gatekeeper accepts the installed app
         run: spctl --assess --type execute --verbose=2 /Applications/QNotch.app
