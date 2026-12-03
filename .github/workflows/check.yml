@@ -1,6 +1,7 @@
 name: Check cask
 
-# Every change to the cask is styled, audited, installed, checked by Gatekeeper and removed on a real Mac.
+# Every change to the cask is installed, checked by Gatekeeper, styled, audited and removed on a real Mac.
+# On main the install is the exact command in the README, from GitHub; a pull request installs its own checkout.
 on:
   push:
     branches: [main]
@@ -19,24 +20,27 @@ jobs:
       HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Tap this checkout
+      - name: Tap the pull request's checkout
+        if: github.event_name == 'pull_request'
         run: brew tap somafet/tap "$GITHUB_WORKSPACE"
+
+      # Installing by the fully qualified name trusts that cask (Homebrew 6 tap trust), as it does for users.
+      - name: Install
+        run: brew install --cask somafet/tap/qnotch
+
+      - name: Gatekeeper accepts the installed app
+        run: spctl --assess --type execute --verbose=2 /Applications/QNotch.app
 
       - name: Style
         run: brew style --cask somafet/tap/qnotch
 
       - name: Audit
         run: brew audit --cask --online --strict somafet/tap/qnotch
-
-      - name: Install
-        run: brew install --cask somafet/tap/qnotch
-
-      - name: Gatekeeper accepts the installed app
-        run: spctl --assess --type execute --verbose=2 /Applications/QNotch.app
 
       - name: Uninstall with zap
         run: |
