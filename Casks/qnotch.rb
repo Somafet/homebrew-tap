@@ -1,8 +1,8 @@
 # Written by the QNotch release workflow after each stable Mac release:
 # https://github.com/Somafet/qnotch/blob/main/scripts/macos/homebrew-cask.mjs
 cask "qnotch" do
-  version "0.8.0"
-  sha256 "d7a0cd1c9be641ca14121e8ead5053ce7de941556df3b082c8dbfc8dfad12c16"
+  version "0.9.0"
+  sha256 "a4db1615d308f511d0a132aca16279b04a0a3f33f0b76dd915b151751875c4e3"
 
   url "https://github.com/Somafet/qnotch/releases/download/macos-v#{version}/QNotch-macos-arm64.dmg"
   name "QNotch"
